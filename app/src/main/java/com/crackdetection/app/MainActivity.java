@@ -69,6 +69,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageCapture imageCapture;
     private CrackDetector crackDetector;
     private float confidenceThreshold = 0.25f;
+    private float distanceCm = 50f; // Default 50cm distance
     private Bitmap currentResultBitmap;
 
     @Override
@@ -97,6 +98,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupUI() {
+        // Confidence threshold slider
         binding.confidenceSeekBar.setMax(100);
         binding.confidenceSeekBar.setProgress((int) (confidenceThreshold * 100));
         binding.confidenceValue.setText(String.format(Locale.US, "%.2f", confidenceThreshold));
@@ -115,6 +117,26 @@ public class MainActivity extends AppCompatActivity {
             public void onStopTrackingTouch(SeekBar seekBar) {}
         });
 
+        // Distance calibration slider
+        binding.distanceSeekBar.setMax(200);
+        binding.distanceSeekBar.setProgress((int) distanceCm);
+        binding.distanceValue.setText(String.format(Locale.US, "%.0f cm", distanceCm));
+
+        binding.distanceSeekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                distanceCm = Math.max(30, progress); // Minimum 30cm
+                binding.distanceValue.setText(String.format(Locale.US, "%.0f cm", distanceCm));
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
+        });
+
+        // Button listeners
         binding.captureButton.setOnClickListener(v -> captureImage());
         binding.saveButton.setOnClickListener(v -> saveResultImage());
         binding.saveButton.setVisibility(View.GONE);
@@ -234,9 +256,21 @@ public class MainActivity extends AppCompatActivity {
         textBgPaint.setColor(Color.BLACK);
         textBgPaint.setAlpha(200);
 
+        // Samsung Galaxy S22 Ultra camera parameters
+        float sensorWidthMm = 9.8f;  // Sensor width in mm
+        float focalLengthMm = 6.4f;  // Actual focal length in mm
+        float imageWidthPx = original.getWidth();
+
+        // Calculate field of view at given distance
+        float fieldOfViewMm = (distanceCm * 10 * sensorWidthMm) / focalLengthMm;
+        float mmPerPixel = fieldOfViewMm / imageWidthPx;
+
         for (CrackDetector.Detection detection : detections) {
             int color = getColorForClass(detection.classIndex);
             boxPaint.setColor(color);
+
+            // Calculate crack width in mm
+            float crackWidthMm = detection.width * mmPerPixel;
 
             // Draw bounding box
             float left = detection.centerX - detection.width / 2;
@@ -246,31 +280,44 @@ public class MainActivity extends AppCompatActivity {
 
             canvas.drawRect(left, top, right, bottom, boxPaint);
 
-            Log.d(TAG, "Drawing box: [" + left + "," + top + "," + right + "," + bottom + "]");
+            Log.d(TAG, "Drawing: " + detection.className + " width=" + crackWidthMm + "mm at [" +
+                    left + "," + top + "," + right + "," + bottom + "]");
 
             // Draw mask
             if (detection.mask != null && detection.mask.length > 0 && detection.mask[0].length > 0) {
-                Log.d(TAG, "Drawing mask at: " + detection.maskX + "," + detection.maskY +
-                        " size: " + detection.mask[0].length + "x" + detection.mask.length);
-
                 Bitmap maskBitmap = createMaskBitmap(detection.mask, color);
                 canvas.drawBitmap(maskBitmap, detection.maskX, detection.maskY, null);
             }
 
-            // Draw label
-            String label = String.format(Locale.US, "%s (%.2f)",
-                    detection.className, detection.confidence);
+            // Draw label with width measurement
+            String label = String.format(Locale.US, "%s (%.0f%%)\nWidth: %.1f mm (%.1f cm)",
+                    detection.className,
+                    detection.confidence * 100,
+                    crackWidthMm,
+                    crackWidthMm / 10);
 
             float labelX = detection.centerX - detection.width / 2;
             float labelY = detection.centerY - detection.height / 2 - 10;
 
-            labelX = Math.max(10, Math.min(labelX, result.getWidth() - 300));
-            labelY = Math.max(60, labelY);
+            // Keep label on screen
+            labelX = Math.max(10, Math.min(labelX, result.getWidth() - 400));
+            labelY = Math.max(100, labelY);
 
-            float textWidth = textPaint.measureText(label);
-            canvas.drawRect(labelX - 10, labelY - 50, labelX + textWidth + 10,
-                    labelY + 5, textBgPaint);
-            canvas.drawText(label, labelX, labelY, textPaint);
+            // Draw multi-line text
+            String[] lines = label.split("\n");
+            float lineHeight = 60;
+
+            for (int i = 0; i < lines.length; i++) {
+                float textWidth = textPaint.measureText(lines[i]);
+                float currentY = labelY + (i * lineHeight);
+
+                // Draw background
+                canvas.drawRect(labelX - 10, currentY - 50, labelX + textWidth + 10,
+                        currentY + 5, textBgPaint);
+
+                // Draw text
+                canvas.drawText(lines[i], labelX, currentY, textPaint);
+            }
         }
 
         return result;
@@ -302,10 +349,10 @@ public class MainActivity extends AppCompatActivity {
 
     private int getColorForClass(int classIndex) {
         switch (classIndex) {
-            case 0: return Color.argb(255, 255, 0, 0);    // Red
-            case 1: return Color.argb(255, 0, 0, 255);    // Blue
-            case 2: return Color.argb(255, 0, 255, 0);    // Green
-            case 3: return Color.argb(255, 255, 255, 0);  // Yellow
+            case 0: return Color.argb(255, 255, 0, 0);    // Red - crack
+            case 1: return Color.argb(255, 0, 0, 255);    // Blue - horizontal
+            case 2: return Color.argb(255, 0, 255, 0);    // Green - vertical
+            case 3: return Color.argb(255, 255, 255, 0);  // Yellow - slanted
             default: return Color.argb(255, 255, 0, 255); // Magenta
         }
     }
@@ -313,19 +360,23 @@ public class MainActivity extends AppCompatActivity {
     private void displayResult(Bitmap resultBitmap, List<CrackDetector.Detection> detections) {
         currentResultBitmap = resultBitmap;
 
+        // Hide camera view and controls
         binding.previewView.setVisibility(View.GONE);
         binding.captureButton.setVisibility(View.GONE);
         binding.confidenceLayout.setVisibility(View.GONE);
+        binding.calibrationLayout.setVisibility(View.GONE);
 
+        // Show result
         binding.resultImageView.setImageBitmap(resultBitmap);
         binding.resultImageView.setVisibility(View.VISIBLE);
         binding.saveButton.setVisibility(View.VISIBLE);
         binding.backToCameraButton.setVisibility(View.VISIBLE);
 
+        // Show detection summary
         if (detections.isEmpty()) {
             binding.detectionSummary.setText("No cracks detected");
         } else {
-            StringBuilder summary = new StringBuilder("Detected: ");
+            StringBuilder summary = new StringBuilder("Detected " + detections.size() + " crack(s): ");
             for (int i = 0; i < detections.size(); i++) {
                 CrackDetector.Detection detection = detections.get(i);
                 summary.append(detection.className);
@@ -341,11 +392,14 @@ public class MainActivity extends AppCompatActivity {
     private void backToCamera() {
         currentResultBitmap = null;
 
+        // Show camera view and controls
         binding.previewView.setVisibility(View.VISIBLE);
         binding.captureButton.setVisibility(View.VISIBLE);
         binding.captureButton.setEnabled(true);
         binding.confidenceLayout.setVisibility(View.VISIBLE);
+        binding.calibrationLayout.setVisibility(View.VISIBLE);
 
+        // Hide result view
         binding.resultImageView.setVisibility(View.GONE);
         binding.saveButton.setVisibility(View.GONE);
         binding.backToCameraButton.setVisibility(View.GONE);
