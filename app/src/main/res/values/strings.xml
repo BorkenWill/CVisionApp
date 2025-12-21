@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Crack Detection</string>
+    <string name="capture_image">Capture Image</string>
+    <string name="save_image">Save Image</string>
+    <string name="back_to_camera">Back to Camera</string>
+    <string name="confidence_threshold">Confidence Threshold:</string>
+    <string name="default_confidence">0.25</string>
+    <string name="result_image">Detection Result</string>
+</resources>

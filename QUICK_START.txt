@@ -1,0 +1,72 @@
+===============================================================================
+QUICK START GUIDE - CrackDetectionApp FIXED
+===============================================================================
+
+STEP 1: ADD YOUR MODEL
+-----------------------
+1. Find your downloaded file: crack_detection_model.tflite
+2. In the project, create folder: app/src/main/assets/
+3. Copy crack_detection_model.tflite into assets/
+
+STEP 2: OPEN PROJECT
+--------------------
+1. Open Android Studio
+2. File → Open
+3. Select: CrackDetectionApp_Fixed folder
+4. Click OK
+5. Wait for "Gradle sync" to finish (5-10 minutes first time)
+
+STEP 3: CONNECT DEVICE
+-----------------------
+1. Connect Android phone via USB
+2. On phone: Enable Developer Options
+3. On phone: Enable USB Debugging
+4. On computer: Allow USB debugging when prompted
+
+STEP 4: RUN
+-----------
+1. Click green ▶️ button in Android Studio
+2. Select your device
+3. Wait for installation
+4. App will launch automatically
+
+STEP 5: USE APP
+---------------
+1. Grant Camera permission
+2. Grant Storage permission
+3. Adjust confidence slider (default 0.25 is good)
+4. Point at cracks
+5. Tap camera button
+6. Wait for results
+7. View colored segmentation masks
+8. Save or retake
+
+===============================================================================
+TROUBLESHOOTING
+===============================================================================
+
+Q: Gradle sync fails?
+A: File → Invalidate Caches / Restart → Try again
+
+Q: "Model not found" error?
+A: Make sure crack_detection_model.tflite is in app/src/main/assets/
+
+Q: App crashes?
+A: Check Logcat tab in Android Studio for error messages
+
+Q: No cracks detected?
+A: Lower the confidence threshold slider
+
+===============================================================================
+DONE!
+===============================================================================
+
+Your crack detection app should now be working!
+
+Colored segmentation masks will appear on detected cracks:
+- Red = General crack
+- Blue = Horizontal crack
+- Green = Vertical crack
+- Yellow = Slanted crack
+
+===============================================================================

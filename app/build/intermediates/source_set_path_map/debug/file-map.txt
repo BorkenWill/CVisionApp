@@ -1,0 +1,39 @@
+com.crackdetection.app-cardview-1.0.0-0 C:\Users\John Ivan\.gradle\caches\transforms-3\04982dfa78b345590af07a01319f4e04\transformed\cardview-1.0.0\res
+com.crackdetection.app-core-1.9.0-1 C:\Users\John Ivan\.gradle\caches\transforms-3\0b3d22ab099177b3472464321ad2c41c\transformed\core-1.9.0\res
+com.crackdetection.app-core-runtime-2.2.0-2 C:\Users\John Ivan\.gradle\caches\transforms-3\0f7a997963371c33c0d9d42e356b95ab\transformed\core-runtime-2.2.0\res
+com.crackdetection.app-activity-1.8.0-3 C:\Users\John Ivan\.gradle\caches\transforms-3\1563b03ead22558afc73a9aeb4209b80\transformed\activity-1.8.0\res
+com.crackdetection.app-lifecycle-process-2.6.1-4 C:\Users\John Ivan\.gradle\caches\transforms-3\22dd1d4cf1ba7a61b4fdfa8d7c11e659\transformed\lifecycle-process-2.6.1\res
+com.crackdetection.app-appcompat-1.6.1-5 C:\Users\John Ivan\.gradle\caches\transforms-3\27f944d5dd141e8c451c2518b7151c40\transformed\appcompat-1.6.1\res
+com.crackdetection.app-startup-runtime-1.1.1-6 C:\Users\John Ivan\.gradle\caches\transforms-3\36bbd0e1a22643c62452142bd1e3da0f\transformed\startup-runtime-1.1.1\res
+com.crackdetection.app-appcompat-resources-1.6.1-7 C:\Users\John Ivan\.gradle\caches\transforms-3\3d61983c6ed78cd9cba6704a170797ab\transformed\appcompat-resources-1.6.1\res
+com.crackdetection.app-core-ktx-1.9.0-8 C:\Users\John Ivan\.gradle\caches\transforms-3\475449d9719f6cca2c2ce28387246fd4\transformed\core-ktx-1.9.0\res
+com.crackdetection.app-lifecycle-runtime-2.6.1-9 C:\Users\John Ivan\.gradle\caches\transforms-3\49dae7731ea8d2e57a7c44f7571970e4\transformed\lifecycle-runtime-2.6.1\res
+com.crackdetection.app-camera-core-1.3.0-10 C:\Users\John Ivan\.gradle\caches\transforms-3\4fecc54289c11140038df29b2be999f2\transformed\camera-core-1.3.0\res
+com.crackdetection.app-savedstate-1.2.1-11 C:\Users\John Ivan\.gradle\caches\transforms-3\53e9ad9331a1a9076dafd6ed0c3aedfc\transformed\savedstate-1.2.1\res
+com.crackdetection.app-camera-camera2-1.3.0-12 C:\Users\John Ivan\.gradle\caches\transforms-3\54fe4d3e3c8e3a05143e64eaa03cb42f\transformed\camera-camera2-1.3.0\res
+com.crackdetection.app-lifecycle-viewmodel-savedstate-2.6.1-13 C:\Users\John Ivan\.gradle\caches\transforms-3\552ab015fd5547b26db224de6f173651\transformed\lifecycle-viewmodel-savedstate-2.6.1\res
+com.crackdetection.app-emoji2-views-helper-1.2.0-14 C:\Users\John Ivan\.gradle\caches\transforms-3\5793b0da2d2b55d953187b3ec1fcbdae\transformed\emoji2-views-helper-1.2.0\res
+com.crackdetection.app-transition-1.2.0-15 C:\Users\John Ivan\.gradle\caches\transforms-3\5862a699a5a5e69d26ba1ea3c76fc3c9\transformed\transition-1.2.0\res
+com.crackdetection.app-lifecycle-viewmodel-2.6.1-16 C:\Users\John Ivan\.gradle\caches\transforms-3\62d69820d9a17d65d0ba68952919f471\transformed\lifecycle-viewmodel-2.6.1\res
+com.crackdetection.app-lifecycle-livedata-core-2.6.1-17 C:\Users\John Ivan\.gradle\caches\transforms-3\6552558ac927405459e4c25f04f0ce46\transformed\lifecycle-livedata-core-2.6.1\res
+com.crackdetection.app-annotation-experimental-1.3.1-18 C:\Users\John Ivan\.gradle\caches\transforms-3\662857ed700aab0f18d148ad0a2c68fa\transformed\annotation-experimental-1.3.1\res
+com.crackdetection.app-constraintlayout-2.1.4-19 C:\Users\John Ivan\.gradle\caches\transforms-3\81714bd2dd5292f053a8568928165e0b\transformed\constraintlayout-2.1.4\res
+com.crackdetection.app-camera-view-1.3.0-20 C:\Users\John Ivan\.gradle\caches\transforms-3\8343b21cf73cb72f247ecfadb1c39ff7\transformed\camera-view-1.3.0\res
+com.crackdetection.app-emoji2-1.2.0-21 C:\Users\John Ivan\.gradle\caches\transforms-3\9e497d5e9f54b6e90ad951dbab4c9ece\transformed\emoji2-1.2.0\res
+com.crackdetection.app-material-1.10.0-22 C:\Users\John Ivan\.gradle\caches\transforms-3\a238d6c3e1c92b8aa8bd6333d9bc1038\transformed\material-1.10.0\res
+com.crackdetection.app-drawerlayout-1.1.1-23 C:\Users\John Ivan\.gradle\caches\transforms-3\acb93310fddccd383c579526aea6dc7a\transformed\drawerlayout-1.1.1\res
+com.crackdetection.app-fragment-1.3.6-24 C:\Users\John Ivan\.gradle\caches\transforms-3\b4d6351b0ffb103a9b1cd1c2bcdce657\transformed\fragment-1.3.6\res
+com.crackdetection.app-viewpager2-1.0.0-25 C:\Users\John Ivan\.gradle\caches\transforms-3\b5260fa74047262f3dbb1d8acbb8db43\transformed\viewpager2-1.0.0\res
+com.crackdetection.app-camera-lifecycle-1.3.0-26 C:\Users\John Ivan\.gradle\caches\transforms-3\bc35081454ff7a1d5f53e62dc941a727\transformed\camera-lifecycle-1.3.0\res
+com.crackdetection.app-coordinatorlayout-1.1.0-27 C:\Users\John Ivan\.gradle\caches\transforms-3\c644e30b2e2c41e24dcfd3d40d996371\transformed\coordinatorlayout-1.1.0\res
+com.crackdetection.app-lifecycle-livedata-2.6.1-28 C:\Users\John Ivan\.gradle\caches\transforms-3\cbde9d094f5b3e6e3e46f02c42fe631c\transformed\lifecycle-livedata-2.6.1\res
+com.crackdetection.app-recyclerview-1.1.0-29 C:\Users\John Ivan\.gradle\caches\transforms-3\d9880179adcb0a83e7e39cad97610f1e\transformed\recyclerview-1.1.0\res
+com.crackdetection.app-camera-video-1.3.0-30 C:\Users\John Ivan\.gradle\caches\transforms-3\ed455d33dde4d686fddf0e147e461b1c\transformed\camera-video-1.3.0\res
+com.crackdetection.app-profileinstaller-1.3.0-31 C:\Users\John Ivan\.gradle\caches\transforms-3\ee6eba1b7e0cfcf9c33bb74e664d2dea\transformed\profileinstaller-1.3.0\res
+com.crackdetection.app-pngs-32 D:\CrackDetectionApp_Fixed\app\build\generated\res\pngs\debug
+com.crackdetection.app-resValues-33 D:\CrackDetectionApp_Fixed\app\build\generated\res\resValues\debug
+com.crackdetection.app-packageDebugResources-34 D:\CrackDetectionApp_Fixed\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.crackdetection.app-packageDebugResources-35 D:\CrackDetectionApp_Fixed\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.crackdetection.app-merged_res-36 D:\CrackDetectionApp_Fixed\app\build\intermediates\merged_res\debug
+com.crackdetection.app-debug-37 D:\CrackDetectionApp_Fixed\app\src\debug\res
+com.crackdetection.app-main-38 D:\CrackDetectionApp_Fixed\app\src\main\res
